@@ -1,4 +1,3 @@
-import {express} from 'express';
 
 let books = [
     {   id: 1,
