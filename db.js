@@ -1,5 +1,5 @@
 
-export let books = [
+export let arrBooks = [
     {   id: 1,
          name: 'Book 1', 
          category: 'children', 
