@@ -6,7 +6,22 @@ const app = express();
 app.use(express.json())
 
 app.get('/books', (req, res) => {
-    res.send(arrBooks);
+
+  const page = parseInt(req.query.page, 10) || 1
+  const limit= parseInt(req.query.limit) || 1
+  const name = req.query.name || ''
+
+  let result=arrBooks;
+
+  if(name){
+
+    result = arrBooks.filter(p => p.name === name);
+  }
+
+  result = result.slice((page - 1) * limit,((page - 1) * limit)+ limit)
+       
+  res.status(200).json({"page":page,"limit":limit,"book":result})
+
 });
 
 app.get('/books/:id',(req, res) => {
@@ -93,10 +108,10 @@ app.patch('/books/return/:id',(req,res)=>{
   }
   else{
     arrBooks[bookId].isBorowed=false
-    
-    res.status(200).json({message:'The book was successfully returned!'})
 
+    res.status(200).json({message:'The book was successfully returned!'})
   }
+
 
 })
 
