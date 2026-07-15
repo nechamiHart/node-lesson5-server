@@ -1,5 +1,5 @@
 
-let books = [
+export let books = [
     {   id: 1,
          name: 'Book 1', 
          category: 'children', 
