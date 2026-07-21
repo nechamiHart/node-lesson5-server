@@ -29,13 +29,13 @@ export const getBookyById =(req, res) => {
     res.send(book);
   } 
   else{
-    res.send(`Error:Book with ID ${req.params.id} not found`)
+    res.status(404).send(`Error:Book with ID ${req.params.id} not found`)
   }
 };
 
 export const addBook =  (req, res) => {
     arrBooks.push(req.body);
-    res.send('Book added successfully');
+    res.status(201).send(`Book added successfully\n booook:${req.body}`);
 };
 
 export const updateBook = (req,res) => {
@@ -88,7 +88,7 @@ export const borrowBook = (req,res) => {
 
   curBook.arrBorowes.push({"date": new Date(), "clientId":clientId})
 
-  res.status(200).json({message: "Book borrowed successfully", book: curBook })
+  res.status(204).json({message: "Book borrowed successfully", book: curBook })
   }}
 }
 };
@@ -111,10 +111,10 @@ export const returnBook = (req,res)=>{
 export const deleteBook = (req, res) =>{
     const book = arrBooks.find ((b) => b.id == req.params.id);
     if(!book){
-        res.send(`Error:Book with ID ${req.params.id} not found`);
+        res.status(404).send(`Error:Book with ID ${req.params.id} not found`);
     }
     else{ 
       const newbooks=arrBooks.filter((b) => b.id !=req.params.id);
-      res.send(`Book with ID ${req.params.id} deleted successfully`);
+      res.status(204).send(`Book with ID ${req.params.id} deleted successfully`);
 }
 }
