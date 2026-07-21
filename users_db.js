@@ -25,6 +25,6 @@ const arrUsers = [
     }
 ];
 
-module.exports = arrUsers;
+export default arrUsers;
 
 

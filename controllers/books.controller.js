@@ -1,5 +1,5 @@
-import  arrBooks from "../db";
-import arrUsers from "../users_db";
+import  arrBooks from "../book_db.js";
+import arrUsers from "../users_db.js";
 
 export const getAllBooks = (req, res,next) => {
 
@@ -75,12 +75,12 @@ export const borrowBook = (req,res) => {
 
   const curBook=arrBooks[bookId]
 
-  if(curBook.isBorowed === true){
+  if(curBook.isBorrowed === true){
     res.status(400).json({error: 'the book is already borowed'})
   }
   else{
 
-  curBook.isBorowed=true;
+  curBook.isBorrowed=true;
 
   if (!curBook.arrBorowes) {
       curBook.arrBorowes = [];
@@ -102,18 +102,19 @@ export const returnBook = (req,res)=>{
     res.status(404).json({error:'book not found'})
   }
   else{
-    arrBooks[bookId].isBorowed=false
+    arrBooks[bookId].isBorrowed=false
 
     res.status(200).json({message:'The book was successfully returned!'})
   }
 };
 
-export const deleteBook = (req,res) =>{
+export const deleteBook = (req, res) =>{
     const book = arrBooks.find ((b) => b.id == req.params.id);
     if(!book){
         res.send(`Error:Book with ID ${req.params.id} not found`);
     }
-    else{ const newbooks=arrBooks.filter((b) => b.id !=req.params.id);
-    res.send(`Book with ID ${req.params.id} deleted successfully`);
+    else{ 
+      const newbooks=arrBooks.filter((b) => b.id !=req.params.id);
+      res.send(`Book with ID ${req.params.id} deleted successfully`);
 }
 }

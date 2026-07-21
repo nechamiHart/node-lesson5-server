@@ -1,26 +1,31 @@
 import {Router} from "express";
 import {getAllBooks,getBookyById,addBook,
-    updateBook,borrowBook,returnBook,deleteBook} from '../controllers/books.controller.js  '
-const router=Router();
+    updateBook,borrowBook,returnBook,deleteBook} from '../controllers/books.controller.js'
 
-router.get('/', getAllBooks)
-
-router.get('/:id',getBookyById)
-
-router.post('/', addBook)
+const bookRouter=Router();
 
 
-router.put('/:id',updateBook)
+bookRouter.get('/', getAllBooks)
 
-router.patch('/borow/:id',borrowBook)
-
-
-router.patch('/return/:id',returnBook)
+bookRouter.post('/', addBook)
 
 
-router.delete('/:id',deleteBook)
+bookRouter.delete('/:id',deleteBook)
 
-export default router;
+
+bookRouter.get('/:id',getBookyById)
+
+
+bookRouter.put('/:id',updateBook)
+
+
+bookRouter.patch('/return/:id',returnBook)
+
+
+bookRouter.patch('/borow/:id',borrowBook)
+
+
+export default bookRouter;
 
 
 

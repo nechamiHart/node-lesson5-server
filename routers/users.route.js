@@ -1,13 +1,14 @@
 import { Router } from "express";
 import {logUp,logIn,getAllUsers} from '../controllers/users.controller.js'
 
-const router = Router();
+const usersRouter = Router();
 
-router.post('/',logUp)
+usersRouter.post('/',logUp)
 
-router.post('/:code',logIn)
+usersRouter.get('/',getAllUsers)
 
-router.get('/',getAllUsers)
+usersRouter.post('/:code',logIn)
 
-export default router;
+
+export default usersRouter;
 
