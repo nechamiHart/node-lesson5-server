@@ -10,6 +10,8 @@ const app = express();
 
 app.use(express.json());
 
+app.use(blockInDay([6,7]));
+
 app.use(cors());
 
 app.use(morgan('dev'));
@@ -18,6 +20,7 @@ app.use(morgan('dev'));
 app.use(helmet())
 //יכולה לגשת לשרת,מגן מניחושים של סיסמאות וכו ip מגביל את כמות הפעמים המקסימלית שכתובת
 app.use(limitRate)
+
 
 app.use('/api', mainRouter);
 

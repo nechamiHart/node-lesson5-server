@@ -1,11 +1,13 @@
 import  arrBooks from "../book_db.js";
 import arrUsers from "../users_db.js";
 
-export const getAllBooks = (req, res,next) => {
+export const getAllBooks = (req, res) => {
+  console.log("Entering getAllBooks")
 
   const page = parseInt(req.query.page, 10) || 1
   const limit= parseInt(req.query.limit) || 1
   const name = req.query.name || ''
+  console.log(`params:  page ${page}, limit: ${limit}, name: ${name}`)
 
   let result=arrBooks;
 
@@ -17,7 +19,6 @@ export const getAllBooks = (req, res,next) => {
   result = result.slice((page - 1) * limit,((page - 1) * limit)+ limit)
        
   res.status(200).json({"page":page,"limit":limit,"book":result})
-
 };
 
 
@@ -88,7 +89,7 @@ export const borrowBook = (req,res) => {
 
   curBook.arrBorowes.push({"date": new Date(), "clientId":clientId})
 
-  res.status(204).json({message: "Book borrowed successfully", book: curBook })
+  res.status(200).json({message: "Book borrowed successfully", book: curBook })
   }}
 }
 };
