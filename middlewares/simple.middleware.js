@@ -37,8 +37,6 @@ export const blockInDay = (days = []) => {
             next()
         }
     };
-
-    // 2. החזרת פונקציית המידלוואר
     return mdl;
 };
 

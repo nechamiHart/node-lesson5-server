@@ -3,14 +3,14 @@ import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
-import {limitRate} from './middlewares/simple.middleware.js';
-import mainRouter from './routers/index.router.js'; // מייבאים רק את הקובץ המאחד
+import {limitRate,blockInDay} from './middlewares/simple.middleware.js';
+import mainRouter from './routers/index.router.js'; 
+import {notFoundErr,GeneralerrMdl} from './middlewares/error.middleware.js'
 
 const app = express();
 
 app.use(express.json());
 
-app.use(blockInDay([6,7]));
 
 app.use(cors());
 
@@ -23,6 +23,12 @@ app.use(limitRate)
 
 
 app.use('/api', mainRouter);
+
+app.use(blockInDay([6,7]));
+
+app.use(notFoundErr)
+
+app.use(GeneralerrMdl)
 
 app.listen(5000, () => {
     console.log('Server is running on port 5000');
