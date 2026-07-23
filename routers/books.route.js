@@ -1,6 +1,6 @@
 import {Router} from "express";
 import {addDate} from '../middlewares/simple.middleware.js';
-
+import {borrowBookSchema,updateBookSchema,addBookSchema} from '../validators/books.validator.js'
 import {getAllBooks,getBookyById,addBook,
     updateBook,borrowBook,returnBook,deleteBook} from '../controllers/books.controller.js'
 
@@ -9,7 +9,7 @@ const bookRouter=Router();
 
 bookRouter.get('/',addDate, getAllBooks)
 
-bookRouter.post('/', addBook)
+bookRouter.post('/',validateSchema(addBookSchema), addBook)
 
 
 bookRouter.delete('/:id',deleteBook)
@@ -18,13 +18,13 @@ bookRouter.delete('/:id',deleteBook)
 bookRouter.get('/:id',addDate,getBookyById)
 
 
-bookRouter.put('/:id',updateBook)
+bookRouter.put('/:id',validateSchema(updateBookSchema),updateBook)
 
 
 bookRouter.patch('/return/:id',returnBook)
 
 
-bookRouter.patch('/borow/:id',borrowBook)
+bookRouter.patch('/borow/:id',validateSchema(borrowBookSchema),borrowBook)
 
 
 export default bookRouter;

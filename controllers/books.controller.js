@@ -30,7 +30,7 @@ export const getBookyById =(req, res,next) => {
     const book = arrBooks.find ((b) => b.id == req.params.id);
 
     if(book){
-        res.send(book);
+        res.status(200).json(book);
     } 
     else{
       next({error:new Error (`Book with ID ${req.params.id} not found`),
@@ -117,7 +117,7 @@ export const borrowBook = (req,res,next) => {
       if (!curBook.arrBorowes) {
                   curBook.arrBorowes = [];
             }
-      curBook.arrBorowes.push({"date": new Date(), "clientId":clientId})
+      curBook.arrBorowes.push({"date": req.currentDate, "clientId":clientId})
 
       res.status(200).json({message: "Book borrowed successfully", book: curBook })
       }}
