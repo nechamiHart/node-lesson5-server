@@ -3,7 +3,7 @@ import arrUsers from "../users_db.js";
  
 export const logUp = (req,res,next)=>{
     try{
-        console.log("Request body:", req.body); // תראה אם מגיע גוף לבקשה
+        console.log("Request body:", req.body); 
             if(arrUsers.some(u => u.name == req.body?.name)){
               next({error:new Error ('name is already exist!'),
                     type: 'conflict ',
@@ -21,6 +21,7 @@ export const logUp = (req,res,next)=>{
 }
 
 export const logIn = (req,res,next)=>{
+    
     try{
 
     const isExist = arrUsers.find(u => u.code === +req.params.code)

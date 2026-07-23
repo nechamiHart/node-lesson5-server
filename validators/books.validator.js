@@ -25,6 +25,3 @@ export const borrowBookSchema = Joi.object({
 })
 
 
-///צריך לעשות סכמות לכל הפונקציות שמקבלות מהמשתמש כמו באדי 
-// ואז לכתוב את שם הפונקציה ב ראוטר   -   router.post('/books', validateSchema(bookSchema), (req, res) => {
-    

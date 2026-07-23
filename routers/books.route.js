@@ -3,6 +3,7 @@ import {addDate} from '../middlewares/simple.middleware.js';
 import {borrowBookSchema,updateBookSchema,addBookSchema} from '../validators/books.validator.js'
 import {getAllBooks,getBookyById,addBook,
     updateBook,borrowBook,returnBook,deleteBook} from '../controllers/books.controller.js'
+import {validateSchema} from '../middlewares/simple.middleware.js'
 
 const bookRouter=Router();
 
