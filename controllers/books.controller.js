@@ -150,8 +150,6 @@ export const returnBook = (req,res,next)=>{
 }
 
 
-
-
 export const deleteBook = (req, res,next) =>{
   try{
     const book = arrBooks.find ((b) => b.id == req.params.id);
@@ -163,11 +161,29 @@ export const deleteBook = (req, res,next) =>{
     }
     else{ 
       arrBooks.splice(bookId, 1);
-      res.status(204).send(`Book with ID ${req.params.id} deleted successfully`);
+      res.status(204).json({message:`Book with ID ${req.params.id} deleted successfully`});
       }
   }catch(err){
               next({ status: 500, error: err, type: 'server error' })
 
-  }
+  } 
 }
+
+export const addPicture = (req,res,next) =>{
+  try {
+    if (!req.file) {
+       next({error:new Error ('No file selected for upload'),
+            type: 'not found ',
+            status:400
+      })
+    }
+    res.status(200).json({
+      message: 'The file was uploaded successfully!',
+      filename: req.file.filename,
+      path: `/public/images/${req.file.filename}`
+    });
+  } catch (err) {
+    next({ status: 500, error: err, type: 'server error'});
+  }
+};
 

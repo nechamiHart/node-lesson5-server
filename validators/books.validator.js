@@ -2,7 +2,7 @@ import Joi from 'joi'
 
 export const addBookSchema= Joi.object({
          name: Joi.string().alphanum().min(3).max(30).required(),
-         category: Joi.string().alpha().required(),
+         category: Joi.string().alphanum().required(),
          price:Joi.number().positive().precision(2).required(), 
          isBorowed: Joi.boolean().default(false),
          arrBorowes: Joi.array().items(Joi.object({
