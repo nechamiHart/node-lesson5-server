@@ -4,11 +4,15 @@ import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
 import multer from 'multer';
+import {connectDB} from './config/env.js'
+
 import {limitRate,blockInDay} from './middlewares/simple.middleware.js';
 import mainRouter from './routers/index.router.js'; 
 import {notFoundErr,GeneralerrMdl} from './middlewares/error.middleware.js'
 
 const app = express();
+
+connectDB();
 
 app.use(express.json());
 
