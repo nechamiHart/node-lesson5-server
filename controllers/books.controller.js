@@ -1,22 +1,21 @@
-import  arrBooks from "../book_db.js";
+// 
+import { Book } from "../models/book.model.js";
 import arrUsers from "../users_db.js";
 
-export const getAllBooks = (req, res,next) => {
+export const getAllBooks =async (req, res,next) => {
   try{
-      console.log("Entering getAllBooks")
+      // console.log("Entering getAllBooks")
 
       const page = parseInt(req.query.page, 10) || 1
       const limit= parseInt(req.query.limit) || 1
-      const name = req.query.name || ''
-      console.log(`params:  page: ${page}, limit: ${limit}, name: ${name}`)
+      const search = req.query.name || ''
+      // console.log(`params:  page: ${page}, limit: ${limit}, name: ${name}`)
 
-      let result=arrBooks;
+      // let result=arrBooks;
+      let result= await Book.find({name:RegExp(search,'i')})
+      .skip((page - 1) * limit)
+      .limit(((page - 1) * limit)+ limit)
 
-      if(name){
-          result = arrBooks.filter(p => p.name === name);
-      }
-
-      result = result.slice((page - 1) * limit,((page - 1) * limit)+ limit)
 
       res.status(200).json({"page":page,"limit":limit,"book":result})
     }catch(err){
@@ -25,9 +24,9 @@ export const getAllBooks = (req, res,next) => {
 };
 
 
-export const getBookyById =(req, res,next) => {
+export const getBookyById =async(req, res,next) => {
   try{
-    const book = arrBooks.find ((b) => b.id == req.params.id);
+    const book = await Book.findById (req.params.id);
 
     if(book){
         res.status(200).json(book);
@@ -44,37 +43,39 @@ export const getBookyById =(req, res,next) => {
   }
 };
 
-export const addBook =  (req, res,next) => {
+export const addBook = async (req, res,next) => {
   try{
-    arrBooks.push(req.body);
-    res.status(201).send(`Book added successfully\n booook:${req.body}`);
+
+     const newB = new Book(req.body);
+     await newB.save()
+    
+     res.status(201).json(`Book added successfully\n book:${newB}`);
   }catch(err){
         next({ status: 500, error: err, type: 'server error' })
   }
 };
 
-export const updateBook = (req,res,next) => {
+export const updateBook = async (req,res,next) => {
   try{
     const {id} = req.params;
 
-    const bookId = arrBooks.findIndex(b => b.id === +id )
+    const b = await Book.findByIdAndUpdate(id, req.body, { new: true })
     
-    if(bookId === -1 ){
+    if(!b ){
             next({error:new Error ('Book not found'),
             type: 'not found ',
             status:404            
       })
     }
     else {
-        arrBooks[bookId]=req.body
-        res.json(arrBooks[bookId])
+        res.json(b)
     }    
 }catch(err){
             next({ status: 500, error: err, type: 'server error' })
 
 }
 };
-
+//לא הוחלף לעבודה על מסד נתונים של מונגו
 export const borrowBook = (req,res,next) => {
   try{
       const { id } = req.params;
@@ -126,7 +127,7 @@ export const borrowBook = (req,res,next) => {
             next({ status: 500, error: err, type: 'server error' })
   }
 };
-
+//כנ"ל
 export const returnBook = (req,res,next)=>{
   try{
   const {id} =req.params
@@ -150,9 +151,9 @@ export const returnBook = (req,res,next)=>{
 }
 
 
-export const deleteBook = (req, res,next) =>{
+export const deleteBook = async (req, res,next) =>{
   try{
-    const book = arrBooks.find ((b) => b.id == req.params.id);
+    const book = await Book.findByIdAndDelete (req.params.id);
     if(!book){
         next({error:new Error (`Book with ID ${req.params.id} not found`),
             type: 'not found ',
@@ -160,7 +161,6 @@ export const deleteBook = (req, res,next) =>{
       })
     }
     else{ 
-      arrBooks.splice(bookId, 1);
       res.status(204).json({message:`Book with ID ${req.params.id} deleted successfully`});
       }
   }catch(err){

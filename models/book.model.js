@@ -1,0 +1,14 @@
+import { model, Schema } from "mongoose";
+
+const bookSchema=new Schema({
+    name : String,
+    price : Number,
+    categories: [String],
+    author:{
+        authorName:String,
+        authorPhon:Number,
+        authorMail:String
+    }
+})  
+
+export const Book =model('book',bookSchema)
