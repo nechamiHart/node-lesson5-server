@@ -4,7 +4,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
 import multer from 'multer';
-import {connectDB} from './config/env.js'
+import {connectDB} from './config/db.js'
 
 import {limitRate,blockInDay} from './middlewares/simple.middleware.js';
 import mainRouter from './routers/index.router.js'; 

@@ -4,6 +4,7 @@ import {borrowBookSchema,updateBookSchema,addBookSchema} from '../validators/boo
 import {addPicture,getAllBooks,getBookyById,addBook,
     updateBook,borrowBook,returnBook,deleteBook} from '../controllers/books.controller.js'
 import {validateSchema} from '../middlewares/simple.middleware.js'
+import multer from 'multer';
 
 const bookRouter=Router();
 

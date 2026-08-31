@@ -4,6 +4,7 @@ const bookSchema=new Schema({
     name : String,
     price : Number,
     categories: [String],
+    isBorrow:Boolean,
     author:{
         authorName:String,
         authorPhon:Number,
